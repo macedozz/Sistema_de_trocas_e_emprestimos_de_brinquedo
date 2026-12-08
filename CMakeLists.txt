@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 4.4)
+project(projeto_final_lp1 C)
+
+set(CMAKE_C_STANDARD 23)
+
+add_executable(projeto_final_lp1 main.c)
