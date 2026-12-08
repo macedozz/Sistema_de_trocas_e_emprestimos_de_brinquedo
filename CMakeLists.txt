@@ -3,4 +3,8 @@ project(projeto_final_lp1 C)
 
 set(CMAKE_C_STANDARD 23)
 
-add_executable(projeto_final_lp1 main.c)
+add_executable(projeto_final_lp1
+        main.c
+        func/dominio.c
+        func/historico.c
+)
