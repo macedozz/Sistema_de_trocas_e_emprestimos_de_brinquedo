@@ -10,7 +10,7 @@ typedef enum {
     DISPONIVEL,
     EM_NEGOCIACAO,
     EMPRESTADO
-}status_brinquedo;
+}Status_brinquedo;
 
 typedef enum {
     NA_FILA,
@@ -35,9 +35,9 @@ typedef enum {
 }Evento;
 
 typedef struct Data {
+    int ano;
     int dia;
     int mes;
-    int ano;
 }Data;
 
 typedef struct Pai {
@@ -54,15 +54,19 @@ typedef struct Brinquedo {
     char link[150];
     char descricao[200];
     int condicao;
-    status_brinquedo status;
+    Status_brinquedo status;
 }Brinquedo;
 
-typedef struct Emprestimo {
-    int id;
+typedef struct IDs_emprestimo {
     int id_brinquedo;
     int id_proprietario;
     int id_interessado;
     int id_proposta;
+}IDs_emprestimo;
+
+typedef struct Emprestimo {
+    int id;
+    IDs_emprestimo IDs_emprestimos;
     Data data_emprestimo;
     Data data_devolucao_prevista;
     Data data_real_devolucao;
@@ -73,10 +77,14 @@ typedef struct Emprestimo {
 }Emprestimo;
 
 
-typedef struct Proposta {
-    int id_proposta;
+typedef struct IDs_proposta {
     int id_brinquedo;
     int id_interessado;
+}IDs_proposta;
+
+typedef struct Proposta {
+    int id_proposta;
+    IDs_proposta IDs_proposta;
     int ordem_fila;
     Data data_retirada;
     Data data_devolucao;
@@ -102,27 +110,27 @@ typedef struct Sistema {
 
     Pai *pais;
     int quantidade_pais;
-    int capacidade_pais;
+    int size_vet_pai;
     int proximo_id_pai;
 
     Brinquedo *brinquedos;
     int quantidade_brinquedos;
-    int capacidade_brinquedos;
+    int size_vet_brinquedos;
     int proximo_id_brinquedo;
 
     Proposta *propostas;
     int quantidade_propostas;
-    int capacidade_propostas;
+    int size_vet_propostas;
     int proximo_id_proposta;
 
     Emprestimo *emprestimos;
     int quantidade_emprestimos;
-    int capacidade_emprestimos;
+    int size_vet_emprestimos;
     int proximo_id_emprestimo;
 
     Historico *historico;
     int quantidade_historico;
-    int capacidade_historico;
+    int size_vet_historicos;
     int proximo_id_historico;
 
 }Sistema;
@@ -140,7 +148,7 @@ int expandir_capacidade_historico(Sistema *s);
 int validar_data(Data data);
 int calcular_diff_datas(Data data_prevista, Data data_real);
 
-const char *texto_status_brinquedo(status_brinquedo status_brinquedo);
+const char *texto_status_brinquedo(Status_brinquedo status_brinquedo);
 const char *texto_status_proposta(Status_proposta status_proposta);
 const char *texto_evento(Evento tipo);
 

@@ -52,23 +52,23 @@ int incializar_sistema(Sistema *s) {
     }
 
     s->quantidade_pais = 0;
-    s->capacidade_pais = 4;
+    s->size_vet_pai = 4;
     s->proximo_id_pai = 1;
 
     s->quantidade_brinquedos = 0;
-    s->capacidade_brinquedos = 4;
+    s->size_vet_brinquedos = 4;
     s->proximo_id_brinquedo = 1;
 
     s->quantidade_propostas = 0;
-    s->capacidade_propostas = 4;
+    s->size_vet_propostas = 4;
     s->proximo_id_proposta = 1;
 
     s->quantidade_emprestimos = 0;
-    s->capacidade_emprestimos = 4;
+    s->size_vet_emprestimos = 4;
     s->proximo_id_emprestimo = 1;
 
     s->quantidade_historico = 0;
-    s->capacidade_historico = 4;
+    s->size_vet_historicos = 4;
     s->proximo_id_historico = 1;
 
     return 1;
@@ -103,17 +103,17 @@ int comparar_tamanhos(int capacidade, int quantidade) {
 
 int expandir_capacidade_pais(Sistema *s) {
 
-    int flag = comparar_tamanhos(s->capacidade_pais, s->quantidade_pais);
+    int flag = comparar_tamanhos(s->size_vet_pai, s->quantidade_pais);
 
     if (flag == 1) {
-        Pai *tmp = realloc(s->pais, (s->capacidade_pais + 4) * sizeof(Pai));
+        Pai *tmp = realloc(s->pais, (s->size_vet_pai + 4) * sizeof(Pai));
 
         if (tmp == NULL) {
             return 0;
         }
 
         s->pais = tmp;
-        s->capacidade_pais +=4;
+        s->size_vet_pai +=4;
 
         return 1;
     }
@@ -123,17 +123,17 @@ int expandir_capacidade_pais(Sistema *s) {
 
 int expandir_capacidade_brinquedos(Sistema *s) {
 
-    int flag = comparar_tamanhos(s->capacidade_brinquedos, s->quantidade_brinquedos);
+    int flag = comparar_tamanhos(s->size_vet_brinquedos, s->quantidade_brinquedos);
 
     if (flag == 1) {
-        Brinquedo *tmp = realloc(s->brinquedos, (s->capacidade_brinquedos + 4) * sizeof(Brinquedo));
+        Brinquedo *tmp = realloc(s->brinquedos, (s->size_vet_brinquedos + 4) * sizeof(Brinquedo));
 
         if (tmp == NULL) {
             return 0;
         }
 
         s->brinquedos = tmp;
-        s->capacidade_brinquedos +=4;
+        s->size_vet_brinquedos +=4;
 
         return 1;
     }
@@ -143,17 +143,17 @@ int expandir_capacidade_brinquedos(Sistema *s) {
 
 int expandir_capacidade_propostas(Sistema *s) {
 
-    int flag = comparar_tamanhos(s->capacidade_propostas, s->quantidade_propostas);
+    int flag = comparar_tamanhos(s->size_vet_propostas, s->quantidade_propostas);
 
     if (flag == 1) {
-        Proposta *tmp = realloc(s->propostas, (s->capacidade_propostas + 4) * sizeof(Proposta));
+        Proposta *tmp = realloc(s->propostas, (s->size_vet_propostas + 4) * sizeof(Proposta));
 
         if (tmp == NULL) {
             return 0;
         }
 
         s->propostas = tmp;
-        s->capacidade_propostas +=4;
+        s->size_vet_propostas +=4;
 
         return 1;
     }
@@ -163,17 +163,17 @@ int expandir_capacidade_propostas(Sistema *s) {
 
 int expandir_capacidade_emprestimos(Sistema *s) {
 
-    int flag = comparar_tamanhos(s->capacidade_emprestimos, s->quantidade_emprestimos);
+    int flag = comparar_tamanhos(s->size_vet_emprestimos, s->quantidade_emprestimos);
 
     if (flag == 1) {
-        Emprestimo *tmp = realloc(s->emprestimos, (s->capacidade_emprestimos + 4) * sizeof(Emprestimo));
+        Emprestimo *tmp = realloc(s->emprestimos, (s->size_vet_emprestimos + 4) * sizeof(Emprestimo));
 
         if (tmp == NULL) {
             return 0;
         }
 
         s->emprestimos = tmp;
-        s->capacidade_emprestimos +=4;
+        s->size_vet_emprestimos +=4;
 
         return 1;
     }
@@ -183,17 +183,17 @@ int expandir_capacidade_emprestimos(Sistema *s) {
 
 int expandir_capacidade_historico(Sistema *s) {
 
-    int flag = comparar_tamanhos(s->capacidade_historico, s->quantidade_historico);
+    int flag = comparar_tamanhos(s->size_vet_historicos, s->quantidade_historico);
 
     if (flag == 1) {
-        Historico *tmp = realloc(s->historico, (s->capacidade_historico + 4) * sizeof(Historico));
+        Historico *tmp = realloc(s->historico, (s->size_vet_historicos + 4) * sizeof(Historico));
 
         if (tmp == NULL) {
             return 0;
         }
 
         s->historico = tmp;
-        s->capacidade_historico +=4;
+        s->size_vet_historicos +=4;
 
         return 1;
     }
@@ -232,7 +232,7 @@ int calcular_diff_datas(Data data_prevista, Data data_real) {
     return difftime(segReal, segPrev) / 86400.0;
 }
 
-const char *texto_status_brinquedo(status_brinquedo status_brinquedo) {
+const char *texto_status_brinquedo(Status_brinquedo status_brinquedo) {
 
     switch (status_brinquedo) {
         case DISPONIVEL: return "Disponivel";

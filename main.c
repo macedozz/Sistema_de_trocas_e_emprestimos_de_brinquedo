@@ -51,7 +51,7 @@ int main() {
 
     printf("Historico (%d eventos; capacidade: %d):\n",
            sistema.quantidade_historico,
-           sistema.capacidade_historico);
+           sistema.size_vet_historicos);
     listar_historico(&sistema);
 
     liberar_sistema(&sistema);
