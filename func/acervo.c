@@ -124,6 +124,10 @@ int cadastrar_brinquedo(Sistema *s, int id_proprietario, const char *nome, const
         return 0;
     }
 
+    if (buscar_Pai(s, id_proprietario) == -1) {
+        return 0;
+    }
+
     s->brinquedos[s->quantidade_brinquedos].id = s->proximo_id_brinquedo;
     int id_novo = s->proximo_id_brinquedo;
     s->proximo_id_brinquedo++;
@@ -175,6 +179,12 @@ int remover_brinquedo(Sistema *s, int id_brinquedo) {
 
     for (int i=index_brinquedo; i<s->quantidade_brinquedos-1; i++) {
         s->brinquedos[i] = s->brinquedos[i+1];
+    }
+
+    for (int i=0; i<s->quantidade_propostas; i++) {
+        if (s->propostas[i].IDs_proposta.id_brinquedo == id_brinquedo) {
+            s->propostas[i].status_proposta = RECUSADA;
+        }
     }
 
     s->quantidade_brinquedos--;

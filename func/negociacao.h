@@ -16,7 +16,11 @@ int verificar_se_esta_na_fila(Sistema *s, int id_interessado);
 
 int manifestacao_interesse(Sistema *s, int id_brinquedo, int id_interessado, Data data);
 
-int escolher_proposta(Sistema *s, int id_brinquedo, int id_interessado);
+int escolher_proposta(Sistema *s, int id_proposta, int id_proprietario);
 
 int enviar_proposta(Sistema *s, int id_proposta, int id_autor, Data data_retirada, Data data_devolucao, int dia_semana, int turno, const char *local, Data data_envio);
+
+int remover_proposta(Sistema *s, int id_proposta);
+
+void normalizar_ordem(Sistema *s, int id_brinquedo, int ordem_antiga);
 #endif //PROJETO_FINAL_LP1_NEGOCIACAO_CUH

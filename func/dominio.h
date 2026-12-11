@@ -35,9 +35,9 @@ typedef enum {
 }Evento;
 
 typedef struct Data {
-    int ano;
     int dia;
     int mes;
+    int ano;
 }Data;
 
 typedef struct Pai {
@@ -91,7 +91,6 @@ typedef struct Proposta {
     int dia_semana;
     int turno;
     char local_retirada[150];
-    Evento evento;
     Funcao funcao;
     Status_proposta status_proposta;
 }Proposta;

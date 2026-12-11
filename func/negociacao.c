@@ -176,16 +176,14 @@ int enviar_proposta(Sistema *s, int id_proposta, int id_autor, Data data_retirad
         return 0;
     }
 
-    Funcao quem_falou;
     if (s->brinquedos[index_brinquedo].id_proprietario == id_autor) {
-        quem_falou = PROPRIETARIO;
+         s->propostas[index_proposta].funcao = PROPRIETARIO;
     } else if (s->propostas[index_proposta].IDs_proposta.id_interessado == id_autor) {
-        quem_falou = INTERESSADO;
+         s->propostas[index_proposta].funcao = INTERESSADO;
     } else {
         return 0;
     }
 
-    s->propostas[index_proposta].funcao = quem_falou;
 
     s->propostas[index_proposta].data_retirada.dia = data_retirada.dia;
     s->propostas[index_proposta].data_retirada.mes = data_retirada.mes;
@@ -211,3 +209,39 @@ int enviar_proposta(Sistema *s, int id_proposta, int id_autor, Data data_retirad
 
     return 1;
 }
+
+void normalizar_ordem(Sistema *s, int id_brinquedo, int ordem_antiga) {
+
+    for (int i=0; i<s->quantidade_propostas; i++) {
+        if (s->propostas[i].IDs_proposta.id_brinquedo == id_brinquedo && (s->propostas[i].status_proposta == NA_FILA || s->propostas[i].status_proposta == NEGOCIACAO) && s->propostas[i].ordem_fila > ordem_antiga) {
+            s->propostas[i].ordem_fila--;
+        }
+    }
+}
+
+int remover_proposta(Sistema *s, int id_proposta) {
+
+    int index_proposta = buscar_proposta(s,id_proposta);
+
+    if (index_proposta == -1) {
+        return 0;
+    }
+
+    if (s->propostas[index_proposta].status_proposta == ACEITA) {
+        return 0;
+    }
+
+    int id_brinquedo_proposta = s->propostas[index_proposta].IDs_proposta.id_brinquedo;
+    int ordem_antiga = s->propostas[index_proposta].ordem_fila;
+
+    for (int i=index_proposta; i<s->quantidade_propostas - 1; i++) {
+        s->propostas[i] = s->propostas[i+1];
+    }
+
+    s->quantidade_propostas--;
+
+    normalizar_ordem(s, id_brinquedo_proposta, ordem_antiga);
+
+    return 1;
+}
+
