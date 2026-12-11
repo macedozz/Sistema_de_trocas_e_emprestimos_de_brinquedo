@@ -21,6 +21,8 @@ int buscar_brinquedo(Sistema *s, int id_brinquedo);
 
 int remover_brinquedo(Sistema *s, int id_brinquedo);
 
+int verificar_disponibilidade(Status_brinquedo status);
+
 void exibir_brinquedo(Brinquedo *brinquedo);
 
 void listar_brinquedos(Sistema *s);

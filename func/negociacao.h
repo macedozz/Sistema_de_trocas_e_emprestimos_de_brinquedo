@@ -5,6 +5,18 @@
 #ifndef PROJETO_FINAL_LP1_NEGOCIACAO_CUH
 #define PROJETO_FINAL_LP1_NEGOCIACAO_CUH
 
+#include "dominio.h"
 
 
+int buscar_proposta(Sistema *s, int id_proposta);
+
+int verificar_disponibilidade(Status_brinquedo status);
+
+int verificar_se_esta_na_fila(Sistema *s, int id_interessado);
+
+int manifestacao_interesse(Sistema *s, int id_brinquedo, int id_interessado, Data data);
+
+int escolher_proposta(Sistema *s, int id_brinquedo, int id_interessado);
+
+int enviar_proposta(Sistema *s, int id_proposta, int id_autor, Data data_retirada, Data data_devolucao, int dia_semana, int turno, const char *local, Data data_envio);
 #endif //PROJETO_FINAL_LP1_NEGOCIACAO_CUH

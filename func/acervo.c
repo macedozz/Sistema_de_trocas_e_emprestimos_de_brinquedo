@@ -153,6 +153,13 @@ int buscar_brinquedo(Sistema *s, int id_brinquedo) {
     return -1;
 }
 
+int verificar_disponibilidade(Status_brinquedo status) {
+    if (status == DISPONIVEL) {
+        return 1;
+    }
+
+    return 0;
+}
 
 int remover_brinquedo(Sistema *s, int id_brinquedo) {
 
@@ -162,7 +169,7 @@ int remover_brinquedo(Sistema *s, int id_brinquedo) {
         return 0;
     }
 
-    if (s->brinquedos[index_brinquedo].status != DISPONIVEL) {
+    if (verificar_disponibilidade(s->brinquedos[index_brinquedo].status) == 0) {
         return 0;
     }
 

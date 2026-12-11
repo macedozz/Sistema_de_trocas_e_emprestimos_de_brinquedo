@@ -91,17 +91,22 @@ typedef struct Proposta {
     int dia_semana;
     int turno;
     char local_retirada[150];
+    Evento evento;
     Funcao funcao;
     Status_proposta status_proposta;
 }Proposta;
 
-typedef struct Historico {
-    int id_evento;
-    Data data;
-    Evento tipo_evento;
+typedef struct IDs_historico {
     int id_brinquedo;
     int id_proprietario;
     int id_interessado;
+}IDs_historico;
+
+typedef struct Historico {
+    int id_evento;
+    IDs_historico IDs_historico;
+    Data data;
+    Evento tipo_evento;
     float valor;
     char descricao[200];
 }Historico;
