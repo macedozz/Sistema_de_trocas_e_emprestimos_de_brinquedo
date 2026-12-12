@@ -9,4 +9,5 @@ add_executable(projeto_final_lp1
         func/historico.c
         func/acervo.c
         func/negociacao.c
+        func/arquivos.c
 )

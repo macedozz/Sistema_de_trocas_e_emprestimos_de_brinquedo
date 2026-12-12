@@ -56,7 +56,7 @@ int incializar_sistema(Sistema *s) {
     }
 
     s->quantidade_pais = 0;
-    s->size_vet_pai = 4;
+    s->size_vet_pais = 4;
     s->proximo_id_pai = 1;
 
     s->quantidade_brinquedos = 0;
@@ -98,7 +98,7 @@ void liberar_sistema(Sistema *s) {
     s->propostas = NULL;
 
     s->quantidade_pais = 0;
-    s->size_vet_pai = 0;
+    s->size_vet_pais = 0;
     s->proximo_id_pai = 1;
 
     s->quantidade_brinquedos = 0;
@@ -133,17 +133,17 @@ int expandir_capacidade_pais(Sistema *s) {
         return 0;
     }
 
-    int flag = comparar_tamanhos(s->size_vet_pai, s->quantidade_pais);
+    int flag = comparar_tamanhos(s->size_vet_pais, s->quantidade_pais);
 
     if (flag == 1) {
-        Pai *tmp = realloc(s->pais, (s->size_vet_pai + 4) * sizeof(Pai));
+        Pai *tmp = realloc(s->pais, (s->size_vet_pais + 4) * sizeof(Pai));
 
         if (tmp == NULL) {
             return 0;
         }
 
         s->pais = tmp;
-        s->size_vet_pai +=4;
+        s->size_vet_pais +=4;
 
         return 1;
     }

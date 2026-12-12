@@ -3,6 +3,7 @@
 #include "func/historico.h"
 #include "func/acervo.h"
 #include "func/negociacao.h"
+#include "func/arquivos.h"
 
 int main(void) {
     Sistema s;
@@ -19,7 +20,7 @@ int main(void) {
     cadastrar_pai(&s, "Ana Costa", "ana@email.com - Bela Vista");      /* ID 3 */
     cadastrar_pai(&s, "Carlos Lima", "carlos@email.com - Centro");     /* ID 4 */
     cadastrar_pai(&s, "Sofia Rocha", "sofia@email.com - Vila Nova");   /* ID 5 -> forca realloc! */
-    printf("Pais cadastrados: %d (Capacidade atual: %d)\n\n", s.quantidade_pais, s.size_vet_pai);
+    printf("Pais cadastrados: %d (Capacidade atual: %d)\n\n", s.quantidade_pais, s.size_vet_pais);
 
     printf("=== 2. MATRIZ DE DISPONIBILIDADE 7x3 (F8) ===\n");
     /* Maria (ID 1) pode Segunda de Manha (0,0) e Sabado a Tarde (5,1) */
@@ -94,7 +95,19 @@ int main(void) {
     printf("\n=== 6. HISTORICO PUBLICO COMPLETO (F6) ===\n");
     listar_historico(&s);
 
+    salvar_sistema(&s);
     liberar_sistema(&s);
+
     printf("\nMemoria liberada com sucesso! Fim do teste.\n");
+
+    Sistema s2;
+
+    incializar_sistema(&s2);
+    carregar_sistema(&s2);
+    listar_brinquedos(&s2);
+    listar_historico(&s2);
+    liberar_sistema(&s2);
+
+    printf("\nMemoria liberada com sucesso! Fim do teste 2.\n");
     return 0;
 }

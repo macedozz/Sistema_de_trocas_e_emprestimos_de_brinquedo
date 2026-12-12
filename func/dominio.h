@@ -114,7 +114,7 @@ typedef struct Sistema {
 
     Pai *pais;
     int quantidade_pais;
-    int size_vet_pai;
+    int size_vet_pais;
     int proximo_id_pai;
 
     Brinquedo *brinquedos;
