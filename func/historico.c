@@ -10,6 +10,18 @@
 
 int registrar_evento(Sistema *s, Data data, Evento tipo_evento, int id_proprietario, int id_brinquedo, int id_interessado, float valor_multa, const char *descricao) {
 
+    if (s == NULL) {
+        return 0;
+    }
+
+    if (validar_data(data) == 0) {
+        return 0;
+    }
+
+    if (descricao == NULL) {
+        return 0;
+    }
+
     if (expandir_capacidade_historico(s) == 0) {
         return 0;
     }
@@ -32,6 +44,10 @@ int registrar_evento(Sistema *s, Data data, Evento tipo_evento, int id_proprieta
 }
 
 void listar_historico(const Sistema *s) {
+
+    if (s == NULL) {
+        return;
+    }
 
     for (int i=0; i<s->quantidade_historico; i++) {
         printf("ID do evento: %d\n", s->historico[i].id_evento);

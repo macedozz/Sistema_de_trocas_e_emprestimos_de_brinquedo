@@ -10,6 +10,10 @@
 
 int incializar_sistema(Sistema *s) {
 
+    if (s == NULL) {
+        return 0;
+    }
+
     s->pais = NULL;
     s->brinquedos =NULL;
     s->emprestimos = NULL;
@@ -77,24 +81,46 @@ int incializar_sistema(Sistema *s) {
 
 void liberar_sistema(Sistema *s) {
 
-    if (s != NULL) {
-        free(s->pais);
-        free(s->brinquedos);
-        free(s->propostas);
-        free(s->emprestimos);
-        free(s->historico);
-
-        s->pais = NULL;
-        s->brinquedos =NULL;
-        s->emprestimos = NULL;
-        s->historico = NULL;
-        s->propostas = NULL;
+    if (s == NULL) {
+        return;
     }
+
+    free(s->pais);
+    free(s->brinquedos);
+    free(s->propostas);
+    free(s->emprestimos);
+    free(s->historico);
+
+    s->pais = NULL;
+    s->brinquedos =NULL;
+    s->emprestimos = NULL;
+    s->historico = NULL;
+    s->propostas = NULL;
+
+    s->quantidade_pais = 0;
+    s->size_vet_pai = 0;
+    s->proximo_id_pai = 1;
+
+    s->quantidade_brinquedos = 0;
+    s->size_vet_brinquedos = 0;
+    s->proximo_id_brinquedo = 1;
+
+    s->quantidade_propostas = 0;
+    s->size_vet_propostas = 0;
+    s->proximo_id_proposta = 1;
+
+    s->quantidade_emprestimos = 0;
+    s->size_vet_emprestimos = 0;
+    s->proximo_id_emprestimo = 1;
+
+    s->quantidade_historico = 0;
+    s->size_vet_historicos = 0;
+    s->proximo_id_historico = 1;
 }
 
 int comparar_tamanhos(int capacidade, int quantidade) {
 
-    if (capacidade == quantidade) {
+    if (quantidade >= capacidade) {
         return 1;
     }
 
@@ -102,6 +128,10 @@ int comparar_tamanhos(int capacidade, int quantidade) {
 }
 
 int expandir_capacidade_pais(Sistema *s) {
+
+    if (s == NULL) {
+        return 0;
+    }
 
     int flag = comparar_tamanhos(s->size_vet_pai, s->quantidade_pais);
 
@@ -123,6 +153,10 @@ int expandir_capacidade_pais(Sistema *s) {
 
 int expandir_capacidade_brinquedos(Sistema *s) {
 
+    if (s == NULL) {
+        return 0;
+    }
+
     int flag = comparar_tamanhos(s->size_vet_brinquedos, s->quantidade_brinquedos);
 
     if (flag == 1) {
@@ -142,6 +176,10 @@ int expandir_capacidade_brinquedos(Sistema *s) {
 }
 
 int expandir_capacidade_propostas(Sistema *s) {
+
+    if (s == NULL) {
+        return 0;
+    }
 
     int flag = comparar_tamanhos(s->size_vet_propostas, s->quantidade_propostas);
 
@@ -163,6 +201,10 @@ int expandir_capacidade_propostas(Sistema *s) {
 
 int expandir_capacidade_emprestimos(Sistema *s) {
 
+    if (s == NULL) {
+        return 0;
+    }
+
     int flag = comparar_tamanhos(s->size_vet_emprestimos, s->quantidade_emprestimos);
 
     if (flag == 1) {
@@ -182,6 +224,10 @@ int expandir_capacidade_emprestimos(Sistema *s) {
 }
 
 int expandir_capacidade_historico(Sistema *s) {
+
+    if (s == NULL) {
+        return 0;
+    }
 
     int flag = comparar_tamanhos(s->size_vet_historicos, s->quantidade_historico);
 

@@ -23,4 +23,14 @@ int enviar_proposta(Sistema *s, int id_proposta, int id_autor, Data data_retirad
 int remover_proposta(Sistema *s, int id_proposta);
 
 void normalizar_ordem(Sistema *s, int id_brinquedo, int ordem_antiga);
+
+int recusar_proposta(Sistema *s, int id_proposta, int id_proprietario);
+
+int aceitar_proposta(Sistema *s, int id_proposta, int id_proprietario, Data data);
+
+int buscar_emprestimo(Sistema *s, int id_emprestimo);
+
+float multa(int dias);
+
+int devolucao(Sistema *s, int id_emprestimo, Data data_devolucao_real);
 #endif //PROJETO_FINAL_LP1_NEGOCIACAO_CUH

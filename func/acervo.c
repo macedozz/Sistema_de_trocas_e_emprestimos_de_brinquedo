@@ -5,6 +5,7 @@
 #include "acervo.h"
 #include "historico.h"
 #include "dominio.h"
+#include "negociacao.h"
 
 #include <stddef.h>
 #include <stdio.h>
@@ -14,7 +15,7 @@
 
 int cadastrar_pai(Sistema *s, const char *nome, const char *contato) {
 
-    if (s == NULL) {
+    if (s == NULL || nome == NULL || contato == NULL) {
         return 0;
     }
 
@@ -40,6 +41,10 @@ int cadastrar_pai(Sistema *s, const char *nome, const char *contato) {
 
 int buscar_Pai(Sistema *s, int id_pai) {
 
+    if (s == NULL) {
+        return -1;
+    }
+
     for (int i=0; i<s->quantidade_pais; i++) {
         if (s->pais[i].id == id_pai) {
             return i;
@@ -50,6 +55,10 @@ int buscar_Pai(Sistema *s, int id_pai) {
 }
 
 void alterar_matriz_disponibilidade(Sistema *s, int id_pai, int dia, int turno, int disponibilidade) {
+
+    if (s == NULL) {
+        return;
+    }
 
     if (dia < 0 || dia > 6) {
         return;
@@ -75,6 +84,11 @@ void alterar_matriz_disponibilidade(Sistema *s, int id_pai, int dia, int turno, 
 
 
 int cruzar_disponibilidade(Sistema *s, int id_proprieterio, int id_interessado, int matriz[7][3]) {
+
+    if (s == NULL) {
+        return 0;
+    }
+
     int index_proprietario = buscar_Pai(s, id_proprieterio);
     int index_interessado = buscar_Pai(s, id_interessado);
 
@@ -120,11 +134,11 @@ int cadastrar_brinquedo(Sistema *s, int id_proprietario, const char *nome, const
         return 0;
     }
 
-    if (expandir_capacidade_brinquedos(s) == 0) {
+    if (buscar_Pai(s, id_proprietario) == -1) {
         return 0;
     }
 
-    if (buscar_Pai(s, id_proprietario) == -1) {
+    if (expandir_capacidade_brinquedos(s) == 0) {
         return 0;
     }
 
@@ -148,6 +162,10 @@ int cadastrar_brinquedo(Sistema *s, int id_proprietario, const char *nome, const
 
 int buscar_brinquedo(Sistema *s, int id_brinquedo) {
 
+    if (s == NULL) {
+        return -1;
+    }
+
     for (int i=0; i<s->quantidade_brinquedos; i++) {
         if (s->brinquedos[i].id == id_brinquedo) {
             return i;
@@ -167,6 +185,10 @@ int verificar_disponibilidade(Status_brinquedo status) {
 
 int remover_brinquedo(Sistema *s, int id_brinquedo) {
 
+    if (s == NULL) {
+        return 0;
+    }
+
     int index_brinquedo = buscar_brinquedo(s, id_brinquedo);
 
     if (index_brinquedo == -1) {
@@ -177,15 +199,16 @@ int remover_brinquedo(Sistema *s, int id_brinquedo) {
         return 0;
     }
 
+    for (int i=s->quantidade_propostas-1; i>=0; i--) {
+        if (s->propostas[i].IDs_proposta.id_brinquedo == id_brinquedo && s->propostas[i].status_proposta == NA_FILA) {
+            remover_proposta(s, s->propostas[i].id_proposta);
+        }
+    }
+
     for (int i=index_brinquedo; i<s->quantidade_brinquedos-1; i++) {
         s->brinquedos[i] = s->brinquedos[i+1];
     }
 
-    for (int i=0; i<s->quantidade_propostas; i++) {
-        if (s->propostas[i].IDs_proposta.id_brinquedo == id_brinquedo) {
-            s->propostas[i].status_proposta = RECUSADA;
-        }
-    }
 
     s->quantidade_brinquedos--;
 
@@ -194,6 +217,10 @@ int remover_brinquedo(Sistema *s, int id_brinquedo) {
 }
 
 void exibir_brinquedo(Brinquedo *brinquedo) {
+
+    if (brinquedo == NULL) {
+        return;
+    }
 
     printf("\nID: %d\n", brinquedo->id);
     printf("ID do proprietario: %d\n", brinquedo->id_proprietario);
@@ -207,6 +234,10 @@ void exibir_brinquedo(Brinquedo *brinquedo) {
 
 void listar_brinquedos(Sistema *s) {
 
+    if (s == NULL) {
+        return;
+    }
+
     for (int i=0; i<s->quantidade_brinquedos; i++) {
         exibir_brinquedo(&(s->brinquedos[i]));
     }
@@ -214,6 +245,10 @@ void listar_brinquedos(Sistema *s) {
 }
 
 void listar_brinquedos_por_nome(Sistema *s, const char nome[]) {
+
+    if (s == NULL || nome == NULL) {
+        return;
+    }
 
     for (int i=0; i<s->quantidade_brinquedos; i++) {
 
@@ -225,6 +260,10 @@ void listar_brinquedos_por_nome(Sistema *s, const char nome[]) {
 }
 
 void listar_brinquedos_por_status(Sistema *s, Status_brinquedo status) {
+
+    if (s == NULL) {
+        return;
+    }
 
     for (int i=0; i<s->quantidade_brinquedos; i++) {
 

@@ -221,6 +221,10 @@ void normalizar_ordem(Sistema *s, int id_brinquedo, int ordem_antiga) {
 
 int remover_proposta(Sistema *s, int id_proposta) {
 
+    if (s==NULL) {
+        return 0;
+    }
+
     int index_proposta = buscar_proposta(s,id_proposta);
 
     if (index_proposta == -1) {
@@ -233,15 +237,185 @@ int remover_proposta(Sistema *s, int id_proposta) {
 
     int id_brinquedo_proposta = s->propostas[index_proposta].IDs_proposta.id_brinquedo;
     int ordem_antiga = s->propostas[index_proposta].ordem_fila;
+    Status_proposta status_antigo = s->propostas[index_proposta].status_proposta;
 
+    if (status_antigo == NEGOCIACAO) {
+        int index_brinquedo = buscar_brinquedo(s, id_brinquedo_proposta);
+        if (index_brinquedo != -1) {
+            s->brinquedos[index_brinquedo].status = DISPONIVEL;
+        }
+    }
     for (int i=index_proposta; i<s->quantidade_propostas - 1; i++) {
         s->propostas[i] = s->propostas[i+1];
     }
 
     s->quantidade_propostas--;
 
-    normalizar_ordem(s, id_brinquedo_proposta, ordem_antiga);
-
+    if (status_antigo == NA_FILA || status_antigo == NEGOCIACAO) {
+        normalizar_ordem(s, id_brinquedo_proposta, ordem_antiga);
+    }
     return 1;
 }
 
+int recusar_proposta(Sistema *s, int id_proposta, int id_proprietario) {
+
+    if (s == NULL) {
+        return 0;
+    }
+
+    int index_proposta = buscar_proposta(s, id_proposta);
+
+    if (index_proposta == -1) {
+        return 0;
+    }
+
+    int index_brinquedo = buscar_brinquedo(s, s->propostas[index_proposta].IDs_proposta.id_brinquedo);
+
+    if (index_brinquedo == -1) {
+        return 0;
+    }
+
+    if (s->brinquedos[index_brinquedo].id_proprietario != id_proprietario) {
+        return 0;
+    }
+
+    if (s->propostas[index_proposta].status_proposta == ACEITA) {
+        return 0;
+    }
+
+    return remover_proposta(s,id_proposta);
+}
+
+int buscar_emprestimo(Sistema *s, int id_emprestimo) {
+
+    if (s == NULL) {
+        return 0;
+    }
+
+    for (int i=0; i<s->quantidade_emprestimos; i++) {
+        if (s->emprestimos[i].id == id_emprestimo) {
+            return i;
+        }
+    }
+
+    return -1;
+
+}
+
+int aceitar_proposta(Sistema *s, int id_proposta, int id_proprietario, Data data) {
+
+    if (s == NULL || validar_data(data) == 0) {
+        return 0;
+    }
+
+    int index_proposta = buscar_proposta(s, id_proposta);
+
+    int index_brinquedo = buscar_brinquedo(s, s->propostas[index_proposta].IDs_proposta.id_brinquedo);
+
+    if (index_proposta == -1 || index_brinquedo == -1) {
+        return 0;
+    }
+
+    if (s->brinquedos[index_brinquedo].id_proprietario == id_proprietario && s->propostas[index_proposta].status_proposta == NEGOCIACAO && validar_data(s->propostas[index_proposta].data_retirada) == 1 && validar_data(s->propostas[index_proposta].data_devolucao) == 1) {
+
+        if (expandir_capacidade_emprestimos(s) == 0) {
+            return 0;
+        }
+
+        s->emprestimos[s->quantidade_emprestimos].id = s->proximo_id_emprestimo;
+        s->proximo_id_emprestimo++;
+
+        s->emprestimos[s->quantidade_emprestimos].IDs_emprestimos.id_brinquedo = s->brinquedos[index_brinquedo].id;
+        s->emprestimos[s->quantidade_emprestimos].IDs_emprestimos.id_proprietario = id_proprietario;
+        s->emprestimos[s->quantidade_emprestimos].IDs_emprestimos.id_proposta = id_proposta;
+        s->emprestimos[s->quantidade_emprestimos].IDs_emprestimos.id_interessado = s->propostas[index_proposta].IDs_proposta.id_interessado;
+
+        s->emprestimos[s->quantidade_emprestimos].data_emprestimo = s->propostas[index_proposta].data_retirada;
+        s->emprestimos[s->quantidade_emprestimos].data_devolucao_prevista = s->propostas[index_proposta].data_devolucao;
+
+        s->emprestimos[s->quantidade_emprestimos].data_real_devolucao.dia = 0;
+        s->emprestimos[s->quantidade_emprestimos].data_real_devolucao.mes = 0;
+        s->emprestimos[s->quantidade_emprestimos].data_real_devolucao.ano = 0;
+
+        s->emprestimos[s->quantidade_emprestimos].devolvido = false;
+        s->emprestimos[s->quantidade_emprestimos].dias_atraso = 0;
+        s->emprestimos[s->quantidade_emprestimos].multa_atraso = 0;
+
+        int id_brinq = s->propostas[index_proposta].IDs_proposta.id_brinquedo;
+        int id_inter = s->propostas[index_proposta].IDs_proposta.id_interessado;
+        int id_prop  = s->brinquedos[index_brinquedo].id_proprietario;
+
+        s->propostas[index_proposta].status_proposta = ACEITA;
+        s->brinquedos[index_brinquedo].status = EMPRESTADO;
+
+        for (int i = s->quantidade_propostas - 1; i >= 0; i--) {
+            if (s->propostas[i].IDs_proposta.id_brinquedo == id_brinq &&
+                s->propostas[i].status_proposta == NA_FILA) {
+                remover_proposta(s, s->propostas[i].id_proposta);
+                }
+        }
+
+        registrar_evento(s, data, ACEITAR, id_prop, id_brinq, id_inter, 0.0f, "Proposta aceita pelo proprietario");
+        registrar_evento(s, data, EMPRESTIMO, id_prop, id_brinq, id_inter, 0.0f, "Emprestimo do brinquedo iniciado");
+
+        s->quantidade_emprestimos++;
+
+        return 1;
+    }
+
+    return 0;
+}
+
+float multa(int dias) {
+    // taxa diaria de 5
+
+    return dias * 5;
+}
+
+int devolucao(Sistema *s, int id_emprestimo, Data data_devolucao_real) {
+
+    if (s == NULL || validar_data(data_devolucao_real) == 0) {
+        return 0;
+    }
+
+    int index_emprestimo = buscar_emprestimo(s, id_emprestimo);
+
+    if (index_emprestimo == -1) {
+        return 0;
+    }
+
+    if (s->emprestimos[index_emprestimo].devolvido == true) {
+        return 0;
+    }
+
+    int index_brinquedo = buscar_brinquedo(s, s->emprestimos[index_emprestimo].IDs_emprestimos.id_brinquedo);
+
+    if (index_brinquedo == -1) {
+        return 0;
+    }
+
+    s->brinquedos[index_brinquedo].status = DISPONIVEL;
+
+    s->emprestimos[index_emprestimo].data_real_devolucao = data_devolucao_real;
+    s->emprestimos[index_emprestimo].devolvido = true;
+
+    int dias_atraso = calcular_diff_datas(s->emprestimos[index_emprestimo].data_devolucao_prevista, data_devolucao_real);
+
+    if (dias_atraso <= 0) {
+        s->emprestimos[index_emprestimo].dias_atraso = 0;
+        s->emprestimos[index_emprestimo].multa_atraso = 0;
+
+        registrar_evento(s, data_devolucao_real, DEVOLUCAO, s->emprestimos[index_emprestimo].IDs_emprestimos.id_proprietario, s->emprestimos[index_emprestimo].IDs_emprestimos.id_brinquedo, s->emprestimos[index_emprestimo].IDs_emprestimos.id_interessado, 0, "Brinquedo devolvido no prazo");
+    }else {
+        float valor_multa = multa(dias_atraso);
+
+        s->emprestimos[index_emprestimo].dias_atraso = dias_atraso;
+        s->emprestimos[index_emprestimo].multa_atraso = valor_multa;
+
+        registrar_evento(s, data_devolucao_real, DEVOLUCAO, s->emprestimos[index_emprestimo].IDs_emprestimos.id_proprietario, s->emprestimos[index_emprestimo].IDs_emprestimos.id_brinquedo, s->emprestimos[index_emprestimo].IDs_emprestimos.id_interessado, valor_multa, "Brinquedo devolvido com atraso");
+        registrar_evento(s, data_devolucao_real, COBRANCA, s->emprestimos[index_emprestimo].IDs_emprestimos.id_proprietario, s->emprestimos[index_emprestimo].IDs_emprestimos.id_brinquedo, s->emprestimos[index_emprestimo].IDs_emprestimos.id_interessado, valor_multa, "Cobranca por atraso na devolucao");
+
+    }
+
+    return 1;
+}
