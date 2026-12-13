@@ -407,21 +407,11 @@ int carregar_sistema(Sistema *s) {
         return 0;
     }
 
-    if (!carregar_pais(s)) {
-        return 0;
-    }
-    if (!carregar_brinquedos(s)) {
-        return 0;
-    }
-    if (!carregar_propostas(s)) {
-        return 0;
-    }
-    if (!carregar_emprestimos(s)) {
-        return 0;
-    }
-    if (!carregar_historico(s)) {
-        return 0;
-    }
+    carregar_pais(s);
+    carregar_brinquedos(s);
+    carregar_propostas(s);
+    carregar_emprestimos(s);
+    carregar_historico(s);
 
     return 1;
 }

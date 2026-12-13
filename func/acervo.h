@@ -19,7 +19,7 @@ int cadastrar_brinquedo(Sistema *s, int id_proprietario, const char *nome, const
 
 int buscar_brinquedo(Sistema *s, int id_brinquedo);
 
-int remover_brinquedo(Sistema *s, int id_brinquedo);
+int remover_brinquedo(Sistema *s, int id_brinquedo, int id_usuario);
 
 int verificar_disponibilidade(Status_brinquedo status);
 

@@ -183,7 +183,7 @@ int verificar_disponibilidade(Status_brinquedo status) {
     return 0;
 }
 
-int remover_brinquedo(Sistema *s, int id_brinquedo) {
+int remover_brinquedo(Sistema *s, int id_brinquedo, int id_usuario) {
 
     if (s == NULL) {
         return 0;
@@ -192,6 +192,12 @@ int remover_brinquedo(Sistema *s, int id_brinquedo) {
     int index_brinquedo = buscar_brinquedo(s, id_brinquedo);
 
     if (index_brinquedo == -1) {
+        printf("Erro: Brinquedo não encontrado\n");
+        return 0;
+    }
+
+    if (id_usuario != s->brinquedos[index_brinquedo].id_proprietario) {
+        printf("Erro: Somente o proprietario pode remover o brinquedo!\n");
         return 0;
     }
 

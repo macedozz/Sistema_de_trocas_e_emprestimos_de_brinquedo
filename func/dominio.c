@@ -249,11 +249,22 @@ int expandir_capacidade_historico(Sistema *s) {
 
 int validar_data(Data data) {
 
-    if (data.ano >= 2026 && (data.mes >0 && data.mes <= 12) && (data.dia > 0 && data.dia <=31)) {
-        return 1;
+    if (data.ano < 2026 || data.mes < 1 || data.mes > 12) {
+        return 0;
     }
 
-    return 0;
+    int dias_por_mes[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    int bissexto = (data.ano % 4 == 0 && data.ano % 100 != 0) || (data.ano % 400 == 0);
+    if (bissexto) {
+        dias_por_mes[1] = 29; // fevereiro
+    }
+
+    if (data.dia < 1 || data.dia > dias_por_mes[data.mes - 1]) {
+        return 0;
+    }
+
+    return 1;
 
 }
 
@@ -308,7 +319,7 @@ const char *texto_evento(Evento tipo) {
         case ACEITAR: return "Aceito";
         case EMPRESTIMO: return "Emprestimo";
         case DEVOLUCAO: return "Devolucao";
-        case COBRANCA: return "Cobrança";
+        case COBRANCA: return "Cobranca";
         default: return "Desconhecido";
     }
 }

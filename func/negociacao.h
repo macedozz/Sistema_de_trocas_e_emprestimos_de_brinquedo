@@ -32,5 +32,5 @@ int buscar_emprestimo(Sistema *s, int id_emprestimo);
 
 float multa(int dias);
 
-int devolucao(Sistema *s, int id_emprestimo, Data data_devolucao_real);
+int devolucao(Sistema *s, int id_proprietario, int id_emprestimo, Data data_devolucao_real);
 #endif //PROJETO_FINAL_LP1_NEGOCIACAO_CUH

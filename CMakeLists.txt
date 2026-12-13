@@ -10,4 +10,8 @@ add_executable(projeto_final_lp1
         func/acervo.c
         func/negociacao.c
         func/arquivos.c
+        interface.c
+        menu/menu.c
 )
+
+target_link_libraries(projeto_final_lp1 raylib m)

@@ -43,8 +43,8 @@ int manifestacao_interesse(Sistema *s, int id_brinquedo, int id_interessado, Dat
         return 0;
     }
 
-    int index_brinquedo = buscar_brinquedo(s, id_brinquedo);
     int index_interessado = buscar_Pai(s, id_interessado);
+    int index_brinquedo = buscar_brinquedo(s, id_brinquedo);
 
     if (index_brinquedo == -1 || index_interessado == -1) {
         return 0;
@@ -289,7 +289,7 @@ int recusar_proposta(Sistema *s, int id_proposta, int id_proprietario) {
 int buscar_emprestimo(Sistema *s, int id_emprestimo) {
 
     if (s == NULL) {
-        return 0;
+        return -1;
     }
 
     for (int i=0; i<s->quantidade_emprestimos; i++) {
@@ -309,6 +309,10 @@ int aceitar_proposta(Sistema *s, int id_proposta, int id_proprietario, Data data
     }
 
     int index_proposta = buscar_proposta(s, id_proposta);
+
+    if (index_proposta == -1) {
+        return 0;
+    }
 
     int index_brinquedo = buscar_brinquedo(s, s->propostas[index_proposta].IDs_proposta.id_brinquedo);
 
@@ -372,7 +376,7 @@ float multa(int dias) {
     return dias * 5;
 }
 
-int devolucao(Sistema *s, int id_emprestimo, Data data_devolucao_real) {
+int devolucao(Sistema *s, int id_proprietario, int id_emprestimo, Data data_devolucao_real) {
 
     if (s == NULL || validar_data(data_devolucao_real) == 0) {
         return 0;
@@ -381,6 +385,10 @@ int devolucao(Sistema *s, int id_emprestimo, Data data_devolucao_real) {
     int index_emprestimo = buscar_emprestimo(s, id_emprestimo);
 
     if (index_emprestimo == -1) {
+        return 0;
+    }
+
+    if (s->emprestimos[index_emprestimo].IDs_emprestimos.id_proprietario != id_proprietario) {
         return 0;
     }
 
